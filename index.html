@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERCADO VIVO — Mercados Municipales y Ferias Locales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       ENCABEZADO GLOBAL Y SELECTOR DE SEGMENTOS
+  ========================================================== -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand" id="brand-logo" role="button" tabindex="0" aria-label="Inicio Mercado Vivo">
+        <span class="brand-icon" aria-hidden="true">🥬</span>
+        <div>
+          <h1 class="brand-title">MERCADO VIVO</h1>
+          <p class="brand-subtitle">Del productor local a tu mesa</p>
+        </div>
+      </div>
+
+      <nav class="segment-switcher" aria-label="Cambiar perfil de usuario">
+        <button class="segment-tab active" data-segment="1" aria-pressed="true">
+          <span class="tab-emoji">👵</span>
+          <span class="tab-text">
+            <strong>Modo Fácil</strong>
+            <small>Segmento 1</small>
+          </span>
+        </button>
+        <button class="segment-tab" data-segment="2" aria-pressed="false">
+          <span class="tab-emoji">🛒</span>
+          <span class="tab-text">
+            <strong>Compra Rápida</strong>
+            <small>Segmento 2</small>
+          </span>
+        </button>
+        <button class="segment-tab" data-segment="3" aria-pressed="false">
+          <span class="tab-emoji">🗺️</span>
+          <span class="tab-text">
+            <strong>Planificador IA</strong>
+            <small>Segmento 3</small>
+          </span>
+        </button>
+      </nav>
+
+      <button class="cart-trigger" id="open-cart-btn" aria-label="Abrir carrito de compras">
+        <span aria-hidden="true">🛍️</span>
+        <span class="cart-trigger-label">Carrito</span>
+        <span class="cart-badge" id="global-cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <!-- =========================================================
+         SEGMENTO 1: PERSONAS MAYORES / INTERFAZ ACCESIBLE
+    ========================================================== -->
+    <section id="segment-1" class="segment-view active" aria-label="Interfaz accesible para personas mayores">
+      <div class="container s1-container">
+        <!-- Vista Principal Segmento 1 -->
+        <div id="s1-home-view" class="s1-subview active">
+          <div class="s1-hero-card">
+            <p class="s1-badge">Modo Accesible • Texto Grande</p>
+            <h2 class="s1-greeting">¡Hola! ¿Qué deseas hacer hoy?</h2>
+            <p class="s1-subtext">Elige una opción tocando los botones grandes o habla con nuestro asistente.</p>
+          </div>
+
+          <!-- Botones principales grandes -->
+          <div class="s1-actions-grid">
+            <button class="s1-big-btn s1-btn-primary" data-s1-nav="products">
+              <span class="s1-btn-icon" aria-hidden="true">🍎</span>
+              <span class="s1-btn-label">Buscar productos</span>
+              <span class="s1-btn-desc">Frutas, verduras, lácteos y carnes frescas</span>
+            </button>
+
+            <button class="s1-big-btn s1-btn-secondary" data-s1-nav="markets">
+              <span class="s1-btn-icon" aria-hidden="true">📍</span>
+              <span class="s1-btn-label">Ver mercados cercanos</span>
+              <span class="s1-btn-desc">Horarios, direcciones y puestos abiertos</span>
+            </button>
+
+            <button class="s1-big-btn s1-btn-accent" data-s1-nav="orders">
+              <span class="s1-btn-icon" aria-hidden="true">📦</span>
+              <span class="s1-btn-label">Mis pedidos</span>
+              <span class="s1-btn-desc">Revisa lo que agregaste y confirma tu compra</span>
+            </button>
+          </div>
+
+          <!-- Asistente Virtual por Voz Simulada -->
+          <div class="s1-assistant-card" id="s1-assistant-box">
+            <div class="s1-assistant-header">
+              <span class="s1-assistant-avatar" aria-hidden="true">🤖</span>
+              <div>
+                <h3>Asistente Virtual de Mercado Vivo</h3>
+                <p>Toca el micrófono o elige una pregunta rápida</p>
+              </div>
+            </div>
+
+            <div class="s1-voice-controls">
+              <button class="s1-mic-btn" id="s1-voice-btn">
+                <span class="mic-icon" aria-hidden="true">🎤</span>
+                <span id="s1-voice-btn-text">Presiona para hablar</span>
+              </button>
+              <span class="s1-voice-status" id="s1-voice-status">Listo para escucharte</span>
+            </div>
+
+            <div class="s1-voice-chips">
+              <button class="s1-voice-chip" data-voice-query="ofertas">“¿Qué ofertas hay hoy?”</button>
+              <button class="s1-voice-chip" data-voice-query="mercado">“¿Cuál es el mercado más cercano?”</button>
+              <button class="s1-voice-chip" data-voice-query="manzanas">“Quiero comprar manzanas”</button>
+              <button class="s1-voice-chip" data-voice-query="pedido">“¿Cómo va mi pedido?”</button>
+            </div>
+
+            <div class="s1-voice-response" id="s1-voice-response" aria-live="polite">
+              👋 ¡Hola! Soy tu asistente. Puedes preguntarme por ofertas, horarios de mercados o pedirme que agregue productos a tu lista.
+            </div>
+          </div>
+        </div>
+
+        <!-- Subvista 1: Buscar Productos (Simplificada) -->
+        <div id="s1-products-view" class="s1-subview">
+          <div class="s1-subview-header">
+            <button class="s1-back-btn" data-s1-nav="home">⬅ Volver al inicio</button>
+            <h2>Buscar productos frescos</h2>
+          </div>
+          <div class="s1-search-box">
+            <label for="s1-search-input" class="sr-only">Escribe el nombre de un producto</label>
+            <input type="text" id="s1-search-input" placeholder="Escribe aquí (ej: tomate, leche, manzana)..." />
+          </div>
+          <div id="s1-products-list" class="s1-list-grid"></div>
+        </div>
+
+        <!-- Subvista 2: Ver Mercados Cercanos (Simplificada) -->
+        <div id="s1-markets-view" class="s1-subview">
+          <div class="s1-subview-header">
+            <button class="s1-back-btn" data-s1-nav="home">⬅ Volver al inicio</button>
+            <h2>Mercados cerca de ti</h2>
+          </div>
+          <div id="s1-markets-list" class="s1-list-grid"></div>
+        </div>
+
+        <!-- Subvista 3: Mis Pedidos (Simplificada) -->
+        <div id="s1-orders-view" class="s1-subview">
+          <div class="s1-subview-header">
+            <button class="s1-back-btn" data-s1-nav="home">⬅ Volver al inicio</button>
+            <h2>Mis pedidos actuales</h2>
+          </div>
+          <div id="s1-orders-list" class="s1-orders-container"></div>
+          <div class="s1-order-summary">
+            <div class="s1-order-total-row">
+              <span>Total a pagar:</span>
+              <strong id="s1-orders-total">$0.00</strong>
+            </div>
+            <button class="s1-confirm-btn" id="s1-confirm-order-btn">✅ Confirmar mi pedido</button>
+          </div>
+          <div class="s1-past-orders" id="s1-past-orders"></div>
+        </div>
+      </div>
+
+      <!-- Navegación Inferior Sencilla (Segmento 1) -->
+      <nav class="s1-bottom-nav" aria-label="Navegación sencilla">
+        <button class="s1-bottom-btn active" data-s1-nav="home">
+          <span>🏠</span>
+          <small>Inicio</small>
+        </button>
+        <button class="s1-bottom-btn" data-s1-nav="products">
+          <span>🍎</span>
+          <small>Productos</small>
+        </button>
+        <button class="s1-bottom-btn" data-s1-nav="markets">
+          <span>📍</span>
+          <small>Mercados</small>
+        </button>
+        <button class="s1-bottom-btn" data-s1-nav="orders">
+          <span>📦</span>
+          <small>Pedidos</small>
+        </button>
+        <button class="s1-bottom-btn" id="s1-bottom-voice-btn">
+          <span>🎤</span>
+          <small>Ayuda</small>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 2: COMPRADORES HABITUALES (RÁPIDO Y PRÁCTICO)
+    ========================================================== -->
+    <section id="segment-2" class="segment-view" aria-label="Interfaz rápida para compradores habituales">
+      <div class="container">
+        <!-- Cabecera y Buscador -->
+        <div class="s2-top-bar">
+          <div>
+            <h2 class="section-title">Compra Rápida del Día</h2>
+            <p class="section-subtitle">Encuentra productos frescos, compara precios y llena tu carrito en segundos.</p>
+          </div>
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="s2-search-input" placeholder="Buscar tomate, queso, pollo, mercado..." />
+            <button class="clear-search-btn" id="s2-clear-search" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+        </div>
+
+        <!-- Sección: Ofertas de la Semana -->
+        <div class="s2-offers-section">
+          <div class="section-header-row">
+            <h3>🔥 Ofertas de la semana</h3>
+            <span class="pill-highlight">Ahorro directo de productores</span>
+          </div>
+          <div id="s2-offers-grid" class="offers-grid"></div>
+        </div>
+
+        <!-- Categorías -->
+        <div class="s2-categories-bar">
+          <button class="cat-pill active" data-category="todas">🧺 Todas</button>
+          <button class="cat-pill" data-category="frutas">🍓 Frutas</button>
+          <button class="cat-pill" data-category="verduras">🥦 Verduras</button>
+          <button class="cat-pill" data-category="lacteos">🧀 Lácteos</button>
+          <button class="cat-pill" data-category="carnes">🥩 Carnes</button>
+        </div>
+
+        <!-- Layout Principal: Catálogo + Mercados Cercanos -->
+        <div class="s2-main-layout">
+          <div class="s2-catalog-col">
+            <div class="section-header-row">
+              <h3>Catálogo de productos</h3>
+              <div id="s2-active-filter-info" class="active-filter-info"></div>
+            </div>
+            <div id="s2-products-grid" class="products-grid"></div>
+          </div>
+
+          <aside class="s2-markets-col">
+            <div class="card-panel">
+              <h3>📍 Mercados cercanos</h3>
+              <p class="panel-hint">Haz clic en un mercado para filtrar sus productos.</p>
+              <div id="s2-markets-list" class="s2-markets-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 3: PLANIFICADORES Y EXPLORADORES (CON IA SIMULADA)
+    ========================================================== -->
+    <section id="segment-3" class="segment-view" aria-label="Interfaz de planificación y recomendaciones IA">
+      <div class="container">
+        <!-- Cabecera, Ubicación y Búsqueda -->
+        <div class="s3-header-card">
+          <div class="s3-header-top">
+            <div>
+              <h2 class="section-title">Planificador Inteligente de Compras</h2>
+              <p class="section-subtitle">Explora ferias, compara mercados y recibe recomendaciones personalizadas con IA.</p>
+            </div>
+            <button class="btn-accent" id="s3-compare-btn">
+              ⚖️ Comparar mercados (<span id="s3-compare-count">2</span>)
+            </button>
+          </div>
+
+          <div class="s3-controls-row">
+            <div class="location-box">
+              <label for="s3-location-select">📍 Tu ubicación:</label>
+              <select id="s3-location-select">
+                <option value="centro">Centro Urbano (Av. Principal)</option>
+                <option value="norte">Zona Norte (Barrio Jardín)</option>
+                <option value="sur">Zona Sur (Parque del Lago)</option>
+              </select>
+            </div>
+
+            <div class="search-input-wrap s3-search">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="s3-search-input" placeholder="Buscar mercados, ferias, orgánicos o recetas..." />
+            </div>
+          </div>
+
+          <!-- Filtros de Planificación -->
+          <div class="s3-filters-panel">
+            <div class="filter-group">
+              <label for="s3-budget-filter">💰 Presupuesto</label>
+              <select id="s3-budget-filter">
+                <option value="all">Cualquier presupuesto</option>
+                <option value="economico">Económico ($)</option>
+                <option value="moderado">Moderado ($$)</option>
+                <option value="premium">Artesanal / Premium ($$$)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="s3-distance-range">📏 Distancia máx: <strong id="s3-distance-value">6 km</strong></label>
+              <input type="range" id="s3-distance-range" min="1" max="10" step="0.5" value="6" />
+            </div>
+
+            <div class="filter-group filter-checkboxes">
+              <span>🛠️ Servicios:</span>
+              <div class="checkbox-row">
+                <label class="check-pill"><input type="checkbox" id="s3-filter-parking" /> 🅿️ Estacionamiento</label>
+                <label class="check-pill"><input type="checkbox" id="s3-filter-card" /> 💳 Pago digital</label>
+                <label class="check-pill"><input type="checkbox" id="s3-filter-organic" /> 🌱 Orgánicos</label>
+                <label class="check-pill"><input type="checkbox" id="s3-filter-delivery" /> 🚚 Envío a domicilio</label>
+              </div>
+            </div>
+
+            <button class="btn-outline-sm" id="s3-reset-filters-btn">Reiniciar filtros</button>
+          </div>
+        </div>
+
+        <!-- Módulo de Inteligencia Artificial Simulada -->
+        <div class="s3-ai-section">
+          <div class="ai-header">
+            <div>
+              <h3>✨ Recomendaciones Personalizadas con IA</h3>
+              <p>Selecciona tu objetivo de compra y la IA ajustará mercados, ofertas y productos ideales.</p>
+            </div>
+            <div class="ai-pref-buttons">
+              <button class="ai-pref-btn active" data-pref="ahorro">💸 Máximo ahorro</button>
+              <button class="ai-pref-btn" data-pref="organico">🥗 Orgánico y saludable</button>
+              <button class="ai-pref-btn" data-pref="familiar">👨‍👩‍👧‍👦 Compra familiar</button>
+              <button class="ai-pref-btn" data-pref="gourmet">🧀 Artesanal y gourmet</button>
+            </div>
+          </div>
+          <div id="s3-ai-output" class="ai-output-grid"></div>
+        </div>
+
+        <!-- Mapa Visual Interactivo + Listado Filtrado -->
+        <div class="s3-map-layout">
+          <div class="card-panel map-panel">
+            <div class="section-header-row">
+              <h3>🗺️ Mapa de mercados y ferias</h3>
+              <span class="map-legend">
+                <span class="legend-dot user-dot"></span> Tú
+                <span class="legend-dot market-dot"></span> Mercado / Feria
+              </span>
+            </div>
+            <div id="s3-map-container" class="visual-map" aria-label="Mapa interactivo de mercados">
+              <!-- Pines renderizados por JS -->
+            </div>
+            <div id="s3-map-popup" class="map-detail-card">
+              <p>Selecciona un marcador en el mapa para ver estacionamiento, medios de pago y distancia.</p>
+            </div>
+          </div>
+
+          <div class="s3-markets-results">
+            <div class="section-header-row">
+              <h3>Mercados encontrados (<span id="s3-markets-count">0</span>)</h3>
+              <small>Marca hasta 3 para comparar</small>
+            </div>
+            <div id="s3-markets-grid" class="s3-markets-grid"></div>
+          </div>
+        </div>
+
+        <!-- Productos de Temporada y Recetas Sugeridas por IA -->
+        <div class="s3-seasonal-section">
+          <div class="section-header-row">
+            <h3>🌻 Productos de temporada y recetas inteligentes</h3>
+            <span class="pill-highlight">Frescura de estación</span>
+          </div>
+          <div id="s3-seasonal-grid" class="seasonal-strip"></div>
+          <div id="s3-recipes-grid" class="recipes-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PANEL LATERAL: CARRITO DE COMPRAS FUNCIONAL
+  ========================================================== -->
+  <div class="overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h3>🛍️ Tu Carrito</h3>
+      <button class="icon-close-btn" id="close-cart-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-items-container"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-line savings-line">
+        <span>Ahorro en ofertas</span>
+        <span id="cart-savings">-$0.00</span>
+      </div>
+      <div class="cart-summary-line total-line">
+        <strong>Total</strong>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <div class="cart-footer-actions">
+        <button class="btn-primary btn-block" id="checkout-btn">Confirmar compra</button>
+        <button class="btn-outline-sm btn-block" id="clear-cart-btn">Vaciar carrito</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL: COMPARADOR DE MERCADOS (SEGMENTO 3)
+  ========================================================== -->
+  <div class="overlay" id="compare-overlay" aria-hidden="true"></div>
+  <div class="modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" aria-hidden="true">
+    <div class="modal-header">
+      <h3 id="compare-modal-title">⚖️ Comparador de Mercados y Ferias</h3>
+      <button class="icon-close-btn" id="close-compare-btn" aria-label="Cerrar comparador">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint">Selecciona los mercados que deseas comparar lado a lado:</p>
+      <div id="compare-selectors" class="compare-selectors"></div>
+      <div id="compare-table-container" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
